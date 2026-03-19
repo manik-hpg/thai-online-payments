@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thailand Online Payments — Hero Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #e8f1ff;
+    --ink-soft: #a3b1c9;
+    --ink-muted: #6a7a94;
+    --paper: #0a0a0f;
+    --panel: #141421;
+    --panel-2: #0f0f17;
+    --panel-3: #1a1a2e;
+    --accent: #00f5ff;
+    --accent-2: #ff8a00;
+    --accent-3: #8cff00;
+    --border: #2a2a3a;
+    --border-light: #3a4a5a;
+    --shadow: 0 6px 0 #000;
+    --graph-bg: #0a0a0f;
+    --graph-node-bg: #101624;
+    --graph-node-bg-hover: #1a2a3a;
+    --sidebar-btn-bg: #1a1a2e;
+    --sidebar-btn-text: #e8f1ff;
+    --sidebar-btn-border: #3a4a5a;
+    --code-bg: #0a0a0f;
+  }
+
+  [data-theme="light"] {
+    --ink: #073642;
+    --ink-soft: #586e75;
+    --ink-muted: #93a1a1;
+    --paper: #fdf6e3;
+    --panel: #eee8d5;
+    --panel-2: #fdf6e3;
+    --panel-3: #eee8d5;
+    --accent: #268bd2;
+    --accent-2: #cb4b16;
+    --accent-3: #859900;
+    --border: #93a1a1;
+    --border-light: #839496;
+    --shadow: 0 4px 0 #d3cbb7;
+    --graph-bg: #fdf6e3;
+    --graph-node-bg: #eee8d5;
+    --graph-node-bg-hover: #ddd6c3;
+    --sidebar-btn-bg: #eee8d5;
+    --sidebar-btn-text: #073642;
+    --sidebar-btn-border: #93a1a1;
+    --code-bg: #eee8d5;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Space Mono", "Courier New", monospace;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(0deg, rgba(128,128,128,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(128,128,128,0.04) 1px, transparent 1px),
+      radial-gradient(circle at 20% 20%, rgba(0,136,170,0.06), transparent 35%),
+      radial-gradient(circle at 80% 10%, rgba(74,153,0,0.06), transparent 35%);
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.3s;
+  }
+  [data-theme="light"] body::before {
+    background:
+      linear-gradient(0deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+      radial-gradient(circle at 20% 20%, rgba(38,139,210,0.05), transparent 35%),
+      radial-gradient(circle at 80% 10%, rgba(133,153,0,0.05), transparent 35%);
+    background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10000;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .theme-toggle:hover { border-color: var(--accent); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle .icon-moon { display: block; }
+  [data-theme="light"] .theme-toggle .icon-sun { display: block; }
+  [data-theme="light"] .theme-toggle .icon-moon { display: none; }
+
+  [data-theme="light"] .title { color: #073642; text-shadow: 0 1px 0 #fdf6e3; }
+  [data-theme="light"] a { color: #268bd2; }
+  [data-theme="light"] a:hover { color: #073642; }
+  [data-theme="light"] .pill { color: #859900; }
+  [data-theme="light"] .tag { color: #cb4b16; }
+  [data-theme="light"] .arrow { color: #268bd2; }
+  [data-theme="light"] .step { border-color: #073642; }
+  [data-theme="light"] .guide { background: linear-gradient(90deg, rgba(38,139,210,0.15) 0%, rgba(253,246,227,0.8) 70%); border-color: #93a1a1; border-left-color: #268bd2; color: #586e75; }
+  [data-theme="light"] .callout strong { color: #cb4b16; }
+  [data-theme="light"] .meta { color: #586e75; }
+  [data-theme="light"] .wiki-entry { border-left-color: #268bd2; }
+  [data-theme="light"] .card, [data-theme="light"] .flow, [data-theme="light"] .journey, [data-theme="light"] .graph-wrap, [data-theme="light"] .hero { background: #eee8d5; border-color: #93a1a1; }
+  [data-theme="light"] .step, [data-theme="light"] .journey-node, [data-theme="light"] .callout, [data-theme="light"] .milestone, [data-theme="light"] .lane-step { background: #fdf6e3; border-color: #93a1a1; color: #073642; }
+  [data-theme="light"] .journey-icon { background: #fdf6e3; border-color: #586e75; }
+  [data-theme="light"] .journey-icon svg { stroke: #073642; }
+  [data-theme="light"] .journey-node h4, [data-theme="light"] .milestone h4 { color: #cb4b16; }
+  [data-theme="light"] .journey-node p { color: #073642; }
+  [data-theme="light"] .rail-dot { background: #268bd2; }
+  [data-theme="light"] .rail-line { background: #93a1a1; }
+  [data-theme="light"] .badge { background: #fdf6e3; border-color: #93a1a1; color: #cb4b16; }
+  [data-theme="light"] .swimlane, [data-theme="light"] .lane { background: #eee8d5; border-color: #93a1a1; }
+  [data-theme="light"] .lane-header { background: #ddd6c3; color: #073642; }
+  [data-theme="light"] .lane-steps { background: #fdf6e3; }
+  [data-theme="light"] nav a, [data-theme="light"] .pill { background: #fdf6e3; border-color: #93a1a1; }
+  [data-theme="light"] nav a:hover { border-color: #268bd2; background: #eee8d5; }
+  [data-theme="light"] .term { background: #eee8d5; border-color: #93a1a1; }
+  [data-theme="light"] .term:hover { border-color: #268bd2; }
+  [data-theme="light"] .term h4 { color: #073642; }
+  [data-theme="light"] .term p { color: #586e75; }
+  [data-theme="light"] .term-details { background: #fdf6e3; border-color: #93a1a1; }
+  [data-theme="light"] .term .icon { background: #fdf6e3; border-color: #93a1a1; }
+  [data-theme="light"] .term .icon svg { stroke: #073642; }
+  [data-theme="light"] details.card { background: #eee8d5; }
+  [data-theme="light"] details.card summary { color: #268bd2; }
+  [data-theme="light"] details.card p { color: #073642; }
+  [data-theme="light"] .mermaid { background: #fdf6e3; border-color: #93a1a1; }
+  [data-theme="light"] .legend span { background: #fdf6e3; border-color: #93a1a1; color: #586e75; }
+  [data-theme="light"] .graph-svg rect { fill: #fdf6e3 !important; stroke: #268bd2 !important; }
+  [data-theme="light"] .graph-svg line { stroke: #859900 !important; }
+  [data-theme="light"] .graph-svg text { fill: #073642; }
+  [data-theme="light"] .graph-system rect { stroke: #cb4b16 !important; }
+  [data-theme="light"] .graph-security rect { stroke: #268bd2 !important; }
+  [data-theme="light"] .graph-controls button { background: #fdf6e3; border-color: #93a1a1; color: #073642; }
+  [data-theme="light"] .graph-controls button:hover { background: #eee8d5; border-color: #268bd2; }
+  [data-theme="light"] .graph-controls button svg { stroke: #268bd2; }
+  [data-theme="light"] .graph-legend-item { color: #586e75; }
+
+  .featured-section {
+    margin-top: 24px;
+    background: linear-gradient(135deg, var(--panel) 0%, var(--panel-3) 100%);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.15), var(--shadow);
+  }
+  .featured-content { display: flex; gap: 24px; align-items: center; }
+  .featured-text { flex: 1; }
+  .featured-title { font-family: "Press Start 2P", "Space Mono", monospace; font-size: 16px; margin: 0 0 12px; color: var(--accent); text-transform: uppercase; }
+  .featured-text p { margin: 0 0 16px; font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+  .featured-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #000 !important; padding: 10px 20px; border-radius: 6px; font-weight: bold; font-size: 12px; text-transform: uppercase; transition: all 0.2s; box-shadow: 0 4px 0 rgba(0,0,0,0.3); }
+  .featured-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.3); color: #000 !important; }
+  .featured-preview { flex-shrink: 0; }
+  .preview-nodes { display: flex; flex-wrap: wrap; gap: 8px; max-width: 280px; }
+  .preview-nodes span { background: var(--panel-2); border: 2px solid; border-radius: 6px; padding: 6px 12px; font-size: 11px; color: var(--ink); }
+  @media (max-width: 768px) { .featured-content { flex-direction: column; } .featured-preview { display: none; } .featured-title { font-size: 14px; } }
+  [data-theme="light"] .featured-section { background: linear-gradient(135deg, #eee8d5 0%, #fdf6e3 100%); border-color: #268bd2; box-shadow: 0 0 30px rgba(38, 139, 210, 0.15), var(--shadow); }
+  [data-theme="light"] .featured-title { color: #268bd2; }
+  [data-theme="light"] .featured-btn { background: #268bd2; color: #fff !important; }
+  [data-theme="light"] .featured-btn:hover { color: #fff !important; }
+  [data-theme="light"] .preview-nodes span { background: #fdf6e3; }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: #ffffff; }
+  .wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 36px 24px 84px; }
+  .hero { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 26px; box-shadow: var(--shadow); }
+  .title { font-family: "Press Start 2P", "Space Mono", monospace; font-size: 28px; line-height: 1.3; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 1px; color: #ffffff; text-shadow: 0 2px 0 #000; }
+  .subtitle { font-size: 15px; color: var(--ink-soft); margin: 0 0 16px; }
+  .intro { font-size: 14px; margin: 0 0 14px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { padding: 6px 10px; border-radius: 6px; background: #0f0f17; border: 1px solid var(--border); font-size: 11px; color: var(--accent-3); }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+  nav a { background: #0f0f17; border: 2px solid var(--border); padding: 6px 10px; border-radius: 6px; font-size: 11px; box-shadow: var(--shadow); }
+  nav a:hover { border-color: var(--accent); }
+
+  section { margin-top: 28px; }
+  .section-title { font-family: "Press Start 2P", "Space Mono", monospace; font-size: 20px; margin: 0 0 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+  .section-note { font-size: 13px; color: var(--ink-soft); margin: 0 0 12px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .card h3 { margin: 0 0 8px; font-size: 16px; }
+  .card p { margin: 0 0 8px; font-size: 13px; color: var(--ink-soft); }
+  .card ul { margin: 0; padding-left: 18px; }
+  .card li { margin: 4px 0; font-size: 13px; }
+
+  .flow { display: flex; flex-direction: column; gap: 10px; align-items: center; background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+  .step { width: min(920px, 96%); border: 2px solid #ffffff; border-radius: 6px; padding: 14px 16px; font-size: 16px; background: #0f0f17; text-align: center; }
+  .arrow { font-size: 20px; color: var(--accent); }
+
+  .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .term { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 12px 14px; box-shadow: var(--shadow); cursor: pointer; position: relative; }
+  .term:hover { border-color: var(--accent); }
+  .term h4 { margin: 0 0 6px; font-size: 15px; }
+  .term p { margin: 0 0 6px; font-size: 12px; color: var(--ink-soft); }
+  .term-details { display: none; margin-top: 8px; padding: 10px; background: var(--panel-2); border: 1px dashed var(--border); border-radius: 6px; font-size: 12px; color: var(--ink-soft); }
+  .term.expanded .term-details { display: block; }
+  .term-details a { color: var(--accent-3); }
+  .term-details code { color: #f6d68b; }
+
+  .meta { font-size: 11px; color: #8ea0c4; margin: 0 0 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: #0f0f17; border: 1px solid var(--border); color: var(--accent-2); padding: 2px 8px; border-radius: 6px; font-size: 10px; text-transform: uppercase; }
+  .wiki-entry { border-left: 4px solid var(--accent); padding-left: 12px; }
+  .wiki-entry h3 { margin: 0 0 6px; font-size: 17px; }
+  .wiki-entry p { margin: 0 0 8px; font-size: 13px; color: var(--ink-soft); }
+
+  .graph-wrap { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 16px; box-shadow: var(--shadow); }
+  .graph-title { font-size: 16px; margin: 0 0 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #8ea0c4; margin-top: 8px; }
+  .legend span { background: #0f0f17; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px; }
+  .graph-wrap svg { display: block; background: #0f0f17; border-radius: 6px; }
+  .graph-svg text { fill: #e8f1ff; font-family: "Space Mono", monospace; }
+  .graph-svg rect { fill: #101624 !important; stroke: var(--accent) !important; stroke-width: 2; }
+  .graph-svg line { stroke: var(--accent-3) !important; stroke-width: 3; }
+  .graph-svg marker path { fill: var(--accent-3) !important; }
+  .graph-system rect { stroke: var(--accent-2) !important; }
+  .graph-system line { stroke: var(--accent-3) !important; }
+  .graph-security rect { stroke: var(--accent) !important; }
+  .graph-security line { stroke: var(--accent) !important; }
+
+  .guide { background: linear-gradient(90deg, rgba(0,245,255,0.18) 0%, rgba(15,15,23,0.8) 70%); border: 2px solid #1f2a3a; border-left: 6px solid var(--accent); padding: 10px 12px; border-radius: 8px; font-size: 12px; color: #c2d2ff; margin: 8px 0 12px; }
+  .journey { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 18px; box-shadow: var(--shadow); }
+  .journey-track { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 8px; }
+  .journey-node { border-radius: 8px; padding: 14px; border: 2px solid var(--border); background: #0f0f17; }
+  .journey-node h4 { margin: 0 0 6px; font-size: 14px; }
+  .journey-node p { margin: 0 0 6px; font-size: 12px; color: var(--ink-soft); }
+  .journey-icon { width: 42px; height: 42px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid var(--accent); margin-bottom: 8px; background: var(--panel-2); }
+  .journey-icon svg { stroke: var(--ink) !important; }
+  .journey-rail { margin-top: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .rail-dot { width: 14px; height: 14px; border-radius: 4px; background: var(--accent); border: 2px solid #000; }
+  .rail-line { height: 4px; flex: 1; background: #263148; border-radius: 6px; }
+  .badge { display: inline-block; background: #0f0f17; border: 1px solid var(--border); color: var(--accent-2); font-size: 10px; padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
+  .milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 10px; }
+  .milestone { background: #0f0f17; border: 2px solid var(--border); border-radius: 8px; padding: 12px; }
+  .milestone h4 { margin: 0 0 6px; font-size: 13px; }
+  .milestone p { margin: 0; font-size: 12px; color: var(--ink-soft); }
+  .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .callout { background: #0f0f17; border: 2px solid var(--border); border-radius: 8px; padding: 12px; }
+  .callout strong { color: var(--accent-2); }
+
+  .swimlane { background: #0f0f17; border: 2px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .lane { display: grid; grid-template-columns: 150px 1fr; border-bottom: 1px solid var(--border); }
+  .lane:last-child { border-bottom: none; }
+  .lane-header { padding: 12px; background: #101624; font-weight: 700; font-size: 12px; text-transform: uppercase; }
+  .lane-steps { padding: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .lane-step { background: #0f0f17; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 11px; }
+
+  .term .icon { width: 28px; height: 28px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border); margin-bottom: 6px; background: var(--panel-2); }
+  .term .icon svg { width: 18px; height: 18px; stroke: var(--ink); }
+  .details { margin-top: 6px; }
+  .details summary { cursor: pointer; color: var(--accent); font-size: 12px; }
+
+  .mermaid { font-family: "Space Mono", monospace; font-size: 13px; line-height: 1.4; background: #0f0f17; border: 2px solid var(--border); border-radius: 8px; padding: 10px; overflow: auto; }
+  .mermaid svg { width: 100%; height: auto; }
+  .footer { margin-top: 40px; font-size: 11px; color: var(--ink-soft); }
+
+  .bank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .bank-card { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; box-shadow: var(--shadow); transition: all 0.2s; }
+  .bank-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .bank-card h4 { margin: 0 0 4px; font-size: 14px; color: var(--accent); }
+  .bank-card p { margin: 0; font-size: 11px; color: var(--ink-soft); }
+  .bank-card .tenures { margin-top: 6px; display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; }
+  .bank-card .tenure { background: var(--panel-2); border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-size: 10px; color: var(--accent-3); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
+  .stat { background: var(--panel); border: 2px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; box-shadow: var(--shadow); }
+  .stat .num { font-family: "Press Start 2P", monospace; font-size: 22px; color: var(--accent); display: block; margin-bottom: 6px; }
+  .stat .label { font-size: 11px; color: var(--ink-soft); text-transform: uppercase; }
+
+  /* Interactive Graph Styles */
+  .graph-fullscreen-wrapper { position: relative; }
+  .graph-fullscreen-wrapper.is-fullscreen { position: fixed; inset: 0; z-index: 9999; background: var(--paper); }
+  .graph-main-area { display: flex; min-height: 520px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  #d3-graph-container { flex: 1; background: var(--graph-bg); min-height: 520px; }
+  .graph-sidebar { width: 280px; border-left: 1px solid var(--border); background: var(--panel); overflow-y: auto; max-height: 520px; }
+  .graph-fullscreen-wrapper.is-fullscreen .graph-main-area { min-height: 100vh; border-radius: 0; }
+  .graph-fullscreen-wrapper.is-fullscreen .graph-sidebar { max-height: 100vh; }
+  .graph-sidebar-header { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .graph-sidebar-header h3 { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .category-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; font-weight: bold; }
+  .graph-sidebar-content { padding: 12px 14px; }
+  .graph-sidebar-empty { text-align: center; padding: 20px 10px; color: var(--ink-muted); }
+  .graph-sidebar-empty svg { width: 32px; height: 32px; margin-bottom: 8px; stroke: var(--ink-muted); }
+  .graph-sidebar-empty p { font-size: 12px; }
+  .sidebar-section { margin-bottom: 14px; }
+  .sidebar-section h4 { margin: 0 0 4px; font-size: 11px; color: var(--accent); text-transform: uppercase; }
+  .sidebar-section p { margin: 0; font-size: 12px; line-height: 1.5; }
+  .example-code { font-family: "Space Mono", monospace; background: var(--panel-2); padding: 6px 8px; border-radius: 4px; border: 1px solid var(--border); font-size: 11px; word-break: break-all; }
+  .sidebar-connections { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .sidebar-connection { background: var(--panel-2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; color: var(--ink); font-family: inherit; transition: all 0.15s; }
+  .sidebar-connection:hover { border-color: var(--accent); background: var(--graph-node-bg-hover); transform: translateY(-1px); }
+  .graph-controls { display: flex; gap: 8px; padding: 10px 14px; flex-wrap: wrap; align-items: center; background: var(--panel-2); border-bottom: 1px solid var(--border); }
+  .graph-controls button { background: var(--panel); border: 1px solid var(--border); color: var(--ink); padding: 6px 12px; border-radius: 6px; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-family: inherit; transition: all 0.15s; }
+  .graph-controls button:hover { border-color: var(--accent); background: var(--graph-node-bg-hover); }
+  .graph-controls button svg { width: 14px; height: 14px; }
+  .graph-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-left: auto; }
+  .graph-legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--ink-soft); }
+  .graph-legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+  .graph-hint { font-size: 11px; color: var(--ink-soft); padding: 8px 14px; background: var(--graph-bg); border-top: 1px solid var(--border); }
+  @media (max-width: 768px) {
+    .graph-main-area { flex-direction: column; min-height: 400px; }
+    .graph-sidebar { width: 100%; border-left: none; border-top: 1px solid var(--border); max-height: 200px; }
+    .graph-legend { display: none; }
+  }
+
+  .jump-highlight { outline: 3px solid var(--accent-2); outline-offset: 2px; transition: outline 0.6s ease; }
+
+  @media (max-width: 980px) {
+    .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .title { font-size: 22px; }
+    .step { font-size: 14px; }
+    .lane { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    <span id="theme-label">Light</span>
+  </button>
+
+  <div class="wrap">
+    <div class="hero" id="top">
+      <h1 class="title">Thailand Online Payments</h1>
+      <p class="subtitle">Hero Plus — Multi-Gateway Integration for Thai E-Commerce</p>
+      <p class="intro">Complete guide to how Hero Plus processes online payments in Thailand via Nomupay and 2c2p — covering cards, digital wallets, bank instalment plans, recurring billing, and enterprise-grade webhook security.</p>
+      <div class="pill-row">
+        <span class="pill">Region: Thailand (THB)</span>
+        <span class="pill">Gateways: Nomupay + 2c2p</span>
+        <span class="pill">IPP: 8 Thai Banks</span>
+        <span class="pill">Wallets: Apple Pay + Google Pay</span>
+      </div>
+      <nav>
+        <a href="#term-map" style="background: var(--accent); color: #000; font-weight: bold;">Term Map</a>
+        <a href="#stats">Overview</a>
+        <a href="#players">Players</a>
+        <a href="#flows">Core Flows</a>
+        <a href="#mermaid">Flow Diagrams</a>
+        <a href="#journey">Zero to Hero</a>
+        <a href="#story">Story</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#ipp">Bank IPP</a>
+        <a href="#wallets">Wallets</a>
+        <a href="#recurring">Recurring</a>
+        <a href="#links">Payment Links</a>
+        <a href="#security">Security</a>
+        <a href="#modules">Modules</a>
+        <a href="#edges">Edge Cases</a>
+        <a href="#glossary">Glossary</a>
+      </nav>
+    </div>
+
+    <!-- Featured: Interactive Term Map -->
+    <section id="featured-map" class="featured-section">
+      <div class="featured-content">
+        <div class="featured-text">
+          <h2 class="featured-title">Explore the Payment Term Map</h2>
+          <p>Visualise how all online payment terms connect — from checkout to settlement. Click nodes to see relationships, drag to rearrange, and use fullscreen for the best experience.</p>
+          <a href="#term-map" class="featured-btn">Open Term Map</a>
+        </div>
+        <div class="featured-preview">
+          <div class="preview-nodes">
+            <span style="border-color: #00f5ff;">3D Secure</span>
+            <span style="border-color: #8cff00;">AES-256-GCM</span>
+            <span style="border-color: #ff5577;">IPP</span>
+            <span style="border-color: #ff8a00;">Checkout</span>
+            <span style="border-color: #ffdd44;">Nomupay</span>
+            <span style="border-color: #aa77ff;">Webhook</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Overview -->
+    <section id="stats">
+      <h2 class="section-title">Platform at a Glance</h2>
+      <div class="stat-row">
+        <div class="stat"><span class="num">2</span><span class="label">Payment Gateways</span></div>
+        <div class="stat"><span class="num">8</span><span class="label">IPP Bank Partners</span></div>
+        <div class="stat"><span class="num">4</span><span class="label">Payment Methods</span></div>
+        <div class="stat"><span class="num">256</span><span class="label">-bit Encryption</span></div>
+      </div>
+      <div class="guide">Hero Plus routes Thai payments through Nomupay (primary) and 2c2p (IPP specialist), with automatic fallback — ensuring every transaction finds the optimal path.</div>
+    </section>
+
+    <!-- Players -->
+    <section id="players">
+      <h2 class="section-title">Meet the Players</h2>
+      <p class="section-note">Four systems work together to process every Thai online payment.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Customer</h3>
+          <p>The payer — browsing, selecting, and completing checkout.</p>
+          <ul>
+            <li>Chooses payment method (card, wallet, IPP)</li>
+            <li>Completes 3D Secure authentication</li>
+            <li>Selects bank and tenure for instalments</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hero Plus (Platform)</h3>
+          <p>Orchestration engine — routing, storage, reconciliation, and merchant tools.</p>
+          <ul>
+            <li>Intelligent gateway routing per payment type</li>
+            <li>Payment links with QR codes and deeplinks</li>
+            <li>Webhook decryption and async processing</li>
+            <li>Merchant receivable calculation and payouts</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Nomupay (Primary Gateway)</h3>
+          <p>Hosted checkout — cards, Apple Pay, Google Pay, recurring.</p>
+          <ul>
+            <li>PCI-compliant hosted payment widget</li>
+            <li>Tokenisation for recurring (CIT → MIT)</li>
+            <li>AES-256-GCM encrypted webhooks</li>
+            <li>Apple Pay MPAN network tokens</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card">
+          <h3>2c2p (IPP Specialist)</h3>
+          <p>Thailand's bank instalment gateway — direct partnerships with 8 Thai banks.</p>
+          <ul>
+            <li>Bank Instalment Plans (IPP): 3/4/6/10 months</li>
+            <li>Merchant-paid or customer-paid interest</li>
+            <li>Google Pay integration</li>
+            <li>JWT PS256 callback verification</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Thai Banks (IPP Partners)</h3>
+          <p>Issue instalment credit directly to customers.</p>
+          <ul>
+            <li>BBL, BAY, KTC, SCB, TTB, UOBT</li>
+            <li>KFC (Krungsri First Choice)</li>
+            <li>Central The 1 Credit Card</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Card Networks</h3>
+          <p>Visa, Mastercard, JCB, Amex, UnionPay — all supported.</p>
+          <ul>
+            <li>3D Secure authentication (SCA)</li>
+            <li>Card-level pricing (programme detection)</li>
+            <li>International card surcharge handling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Flows -->
+    <section id="flows">
+      <h2 class="section-title">Core Payment Flows</h2>
+      <p class="section-note">Four primary flows power Thai online commerce. Each is optimised for its use case.</p>
+
+      <h3 style="margin: 16px 0 8px; font-size: 15px;">Card Payment via Nomupay (Primary)</h3>
+      <div class="flow">
+        <div class="step">Customer selects card payment at checkout</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus calls <code>setup_single_payment_intent</code> → Nomupay returns <strong>checkout_id</strong> + hosted widget URL</div>
+        <div class="arrow">↓</div>
+        <div class="step">Nomupay widget renders secure card form (PCI-compliant — no card data touches Hero Plus)</div>
+        <div class="arrow">↓</div>
+        <div class="step">Customer enters card details → 3D Secure challenge (if required by issuer)</div>
+        <div class="arrow">↓</div>
+        <div class="step">Widget redirects on completion → Hero Plus calls <code>process_single_payment</code> with checkout_id</div>
+        <div class="arrow">↓</div>
+        <div class="step">Nomupay returns approval + registration token (card tokenised for future use)</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus creates Purchase record → calculates merchant receivable → links to payout</div>
+        <div class="arrow">↓</div>
+        <div class="step">AES-256-GCM encrypted webhook confirms final status asynchronously</div>
+      </div>
+
+      <h3 style="margin: 24px 0 8px; font-size: 15px;">Bank Instalment Plan (IPP) via 2c2p</h3>
+      <div class="flow">
+        <div class="step">Customer selects "Pay in Instalments" → sees available banks and tenure options</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus queries 2c2p Payment Options API → returns eligible banks, rates, and monthly amounts</div>
+        <div class="arrow">↓</div>
+        <div class="step">Customer chooses bank (e.g. KTC) and tenure (e.g. 6 months) → sees monthly breakdown</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus generates JWT payment token → sends to 2c2p with <code>channel: IPP</code>, <code>request3DS: Force</code></div>
+        <div class="arrow">↓</div>
+        <div class="step">Customer redirected to bank's 3D Secure page for authentication</div>
+        <div class="arrow">↓</div>
+        <div class="step">Bank approves → 2c2p sends JWT callback (PS256 signed) to Hero Plus</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus verifies JWT signature → creates Purchase → merchant receives <strong>full amount</strong> immediately</div>
+        <div class="arrow">↓</div>
+        <div class="step">Customer repays bank in monthly instalments (Hero Plus is not involved in repayment)</div>
+      </div>
+
+      <div class="guide">Key advantage: With IPP, the merchant receives the full payment amount upfront. The customer's instalment relationship is directly with their bank — Hero Plus handles the orchestration, not the credit.</div>
+    </section>
+
+    <!-- Mermaid Diagrams -->
+    <section id="mermaid">
+      <h2 class="section-title">System Flow Diagrams</h2>
+      <p class="section-note">Big-picture flows showing how data moves between systems.</p>
+
+      <div class="graph-wrap">
+        <div class="graph-title">Nomupay Card + Wallet Payment Flow</div>
+        <pre class="mermaid">
+flowchart LR
+  subgraph Customer["Customer Browser"]
+    A["Select Payment Method"]
+    B["Enter Card / Tap Wallet"]
+    C["3D Secure Challenge"]
+  end
+
+  subgraph Hero["Hero Plus"]
+    D["setup_single_payment_intent"]
+    E["process_single_payment"]
+    F["Create Purchase + Receivable"]
+    G["Decrypt Webhook"]
+  end
+
+  subgraph Nomupay["Nomupay Gateway"]
+    H["Hosted Widget"]
+    I["Process Payment"]
+    J["AES-256-GCM Webhook"]
+  end
+
+  A --> D --> H --> B --> C --> I --> E --> F
+  I --> J --> G
+        </pre>
+        <div class="legend">
+          <span>Customer never sends card data to Hero Plus</span>
+          <span>Nomupay widget handles PCI compliance</span>
+          <span>Webhook confirms status asynchronously</span>
+        </div>
+      </div>
+
+      <div class="graph-wrap" style="margin-top: 16px;">
+        <div class="graph-title">2c2p Bank Instalment (IPP) Flow</div>
+        <pre class="mermaid">
+flowchart LR
+  subgraph Customer["Customer"]
+    A2["Choose Bank + Tenure"]
+    B2["3D Secure at Bank"]
+  end
+
+  subgraph Hero2["Hero Plus"]
+    C2["Query IPP Options"]
+    D2["Generate JWT Token"]
+    E2["Verify PS256 Callback"]
+    F2["Create Purchase"]
+  end
+
+  subgraph TwoCTwoP["2c2p Gateway"]
+    G2["Payment Token API"]
+    H2["Do Payment (IPP)"]
+  end
+
+  subgraph Bank["Thai Bank"]
+    I2["Authenticate + Approve"]
+  end
+
+  A2 --> C2 --> G2 --> D2 --> H2 --> B2 --> I2 --> E2 --> F2
+        </pre>
+        <div class="legend">
+          <span>8 Thai banks available for IPP</span>
+          <span>3D Secure always forced for instalments</span>
+          <span>Merchant receives full amount upfront</span>
+        </div>
+      </div>
+
+      <div class="graph-wrap" style="margin-top: 16px;">
+        <div class="graph-title">Gateway Routing Decision Tree (Thailand)</div>
+        <pre class="mermaid">
+flowchart TD
+  A3["Payment Request (THB)"] --> B3{"Payment Method?"}
+  B3 -->|"Bank Instalment"| C3["2c2p IPP Flow"]
+  B3 -->|"Card"| D3{"Nomupay Configured?"}
+  B3 -->|"Google Pay"| E3{"Gateway Preference?"}
+  B3 -->|"Apple Pay"| F3["Nomupay Only"]
+  D3 -->|"Yes"| G3["Nomupay Hosted Widget"]
+  D3 -->|"No"| H3["2c2p Card Flow"]
+  E3 -->|"Nomupay"| G3
+  E3 -->|"2c2p"| I3["2c2p Google Pay"]
+  C3 --> J3["3D Secure + Bank Auth"]
+  G3 --> K3["3D Secure (if required)"]
+  F3 --> K3
+  H3 --> J3
+  I3 --> J3
+        </pre>
+        <div class="legend">
+          <span>IPP always routes to 2c2p</span>
+          <span>Apple Pay is Nomupay-exclusive</span>
+          <span>Cards prefer Nomupay when available</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero to Hero Journey -->
+    <section id="journey">
+      <h2 class="section-title">Zero to Hero: Thai Payments Path</h2>
+      <p class="section-note">Follow one payment like a story. Each symbol is a memory hook for a group of concepts.</p>
+      <div class="journey">
+        <div class="journey-rail">
+          <span class="badge">Level 1</span>
+          <div class="rail-dot"></div>
+          <div class="rail-line"></div>
+          <div class="rail-dot"></div>
+          <div class="rail-line"></div>
+          <div class="rail-dot"></div>
+          <div class="rail-line"></div>
+          <div class="rail-dot"></div>
+          <div class="rail-line"></div>
+          <div class="rail-dot"></div>
+        </div>
+        <div class="journey-track">
+          <div class="journey-node">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c2431" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h4>Storefront (Checkout)</h4>
+            <p>Customer arrives at the payment page. Hero Plus detects the THB region and presents available methods: card, Google Pay, or bank instalments.</p>
+            <p class="meta">Terms: Payment Link, Deeplink, QR Code, Store</p>
+          </div>
+          <div class="journey-node">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c2431" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h4>Router (Gateway Selection)</h4>
+            <p>Hero Plus intelligently routes to the optimal gateway. IPP → 2c2p. Cards → Nomupay (if configured). Apple Pay → Nomupay exclusively.</p>
+            <p class="meta">Terms: Gateway Routing, Entity ID, Payment Method Type</p>
+          </div>
+          <div class="journey-node">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c2431" stroke-width="2"><path d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z"/></svg>
+            </div>
+            <h4>Shield (Authentication)</h4>
+            <p>3D Secure verifies the cardholder. For IPP, 3DS is always forced. For cards, it is requested. The bank authenticates the customer directly.</p>
+            <p class="meta">Terms: 3D Secure, SCA, 3DS Redirect</p>
+          </div>
+          <div class="journey-node">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c2431" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <h4>Vault (Processing)</h4>
+            <p>The gateway processes the payment. Nomupay returns a registration token (card tokenised). 2c2p returns a JWT-signed callback.</p>
+            <p class="meta">Terms: Checkout ID, Registration Token, JWT Callback</p>
+          </div>
+          <div class="journey-node">
+            <div class="journey-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1c2431" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h4>Ledger (Settlement)</h4>
+            <p>Hero Plus records the Purchase, calculates the merchant receivable (after fees + tax), and queues the payout. The merchant dashboard shows everything in real time.</p>
+            <p class="meta">Terms: Purchase, Receivable, Payout, Merchant Fee</p>
+          </div>
+        </div>
+        <div class="milestones">
+          <div class="milestone"><h4>Level 1: Checkout</h4><p>You can explain how a payment link becomes a checkout session with gateway routing.</p></div>
+          <div class="milestone"><h4>Level 2: Routing</h4><p>You can describe why IPP goes to 2c2p and cards go to Nomupay.</p></div>
+          <div class="milestone"><h4>Level 3: Security</h4><p>You can explain 3D Secure, AES-256-GCM webhooks, and JWT callbacks.</p></div>
+          <div class="milestone"><h4>Level 4: Processing</h4><p>You can trace a checkout_id through to a Purchase record with tokenisation.</p></div>
+          <div class="milestone"><h4>Level 5: Settlement</h4><p>You can calculate merchant receivables and explain the payout lifecycle.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section id="story">
+      <h2 class="section-title">Story: One Thai Payment, Start to Finish</h2>
+      <p class="section-note">A narrative that ties all the terms together. Follow a single THB 9,000 purchase through the entire system.</p>
+      <div class="guide">Imagine a customer in Bangkok buying a laptop accessory for THB 9,000. They want to pay in 6 monthly instalments via their KTC credit card.</div>
+      <div class="grid-2">
+        <div class="card wiki-entry">
+          <h3>1. The merchant creates a payment link</h3>
+          <p>The merchant uses Hero Plus to generate a shareable payment link for THB 9,000. The link includes a deeplink URL and auto-generated QR code. The merchant sends it via LINE or WhatsApp.</p>
+          <p class="meta">Key terms: Payment Link, Deeplink, QR Code, Order</p>
+        </div>
+        <div class="card wiki-entry">
+          <h3>2. The customer opens checkout</h3>
+          <p>Clicking the link opens the Hero Plus checkout page. The system detects THB currency and Thailand region, presenting three options: Card, Google Pay, and Bank Instalments.</p>
+          <p class="meta">Key terms: Checkout, Gateway Routing, Payment Method Types</p>
+        </div>
+        <div class="card wiki-entry">
+          <h3>3. Customer selects 6-month IPP</h3>
+          <p>The customer taps "Pay in Instalments." Hero Plus queries the 2c2p Payment Options API and displays available banks with monthly amounts. The customer selects KTC, 6 months — THB 1,500/month.</p>
+          <p class="meta">Key terms: IPP, 2c2p, Payment Options API, Interest Type</p>
+          <details class="details">
+            <summary>Learn more</summary>
+            <p>If the merchant absorbs interest (merchant-paid model), the customer sees 0% interest. If customer-paid, the monthly rate is applied (e.g. 0.80%/month). Hero Plus calculates and displays the effective APR.</p>
+          </details>
+        </div>
+        <div class="card wiki-entry">
+          <h3>4. 3D Secure at the bank</h3>
+          <p>Hero Plus generates a JWT payment token and sends it to 2c2p with <code>request3DS: Force</code>. The customer is redirected to KTC's 3D Secure page. They verify with OTP or biometrics.</p>
+          <p class="meta">Key terms: 3D Secure, JWT Payment Token, Bank Redirect</p>
+        </div>
+        <div class="card wiki-entry">
+          <h3>5. Bank approves, callback arrives</h3>
+          <p>KTC approves the instalment plan. 2c2p sends a PS256-signed JWT callback to Hero Plus. The platform verifies the RSA-PSS signature using 2c2p's public certificate, then extracts the payment data.</p>
+          <p class="meta">Key terms: JWT Callback, PS256, Invoice Number</p>
+        </div>
+        <div class="card wiki-entry">
+          <h3>6. Merchant gets paid in full</h3>
+          <p>Hero Plus creates the Purchase record, deducts the transaction fee (fixed + percentage + tax) and any IPP merchant interest cost, then queues the payout. The merchant receives THB 8,268 — the customer repays KTC monthly.</p>
+          <p class="meta">Key terms: Purchase, Merchant Receivable, Payout, IPP Interest</p>
+          <details class="details">
+            <summary>Fee breakdown</summary>
+            <p>Order: THB 9,000 → Fixed fee: -2.10 → Rated fee (5.5%): -495 → Tax (7%): -34.80 → IPP interest: -200 → <strong>Receivable: THB 8,268.10</strong></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swimlane Timeline -->
+    <section id="timeline">
+      <h2 class="section-title">Swimlane: Who Does What</h2>
+      <p class="section-note">Five lanes show clear responsibility boundaries in a Thai online payment.</p>
+      <div class="swimlane">
+        <div class="lane">
+          <div class="lane-header">Customer</div>
+          <div class="lane-steps">
+            <div class="lane-step">Open payment link</div>
+            <div class="lane-step">Select payment method</div>
+            <div class="lane-step">Enter card / tap wallet</div>
+            <div class="lane-step">Complete 3D Secure</div>
+            <div class="lane-step">Receive confirmation</div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-header">Hero Plus</div>
+          <div class="lane-steps">
+            <div class="lane-step">Detect region (TH)</div>
+            <div class="lane-step">Route to gateway</div>
+            <div class="lane-step">Setup payment intent</div>
+            <div class="lane-step">Process callback</div>
+            <div class="lane-step">Create Purchase</div>
+            <div class="lane-step">Calculate receivable</div>
+            <div class="lane-step">Queue payout</div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-header">Nomupay</div>
+          <div class="lane-steps">
+            <div class="lane-step">Serve hosted widget</div>
+            <div class="lane-step">Process card/wallet</div>
+            <div class="lane-step">Tokenise card</div>
+            <div class="lane-step">Send AES-256-GCM webhook</div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-header">2c2p</div>
+          <div class="lane-steps">
+            <div class="lane-step">Return IPP bank options</div>
+            <div class="lane-step">Generate payment token</div>
+            <div class="lane-step">Process IPP payment</div>
+            <div class="lane-step">Send JWT callback (PS256)</div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-header">Thai Bank</div>
+          <div class="lane-steps">
+            <div class="lane-step">Render 3D Secure page</div>
+            <div class="lane-step">Authenticate cardholder</div>
+            <div class="lane-step">Approve instalment plan</div>
+            <div class="lane-step">Collect monthly payments</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bank IPP Section -->
+    <section id="ipp">
+      <h2 class="section-title">Bank Instalment Plans (IPP)</h2>
+      <p class="section-note">Hero Plus partners with 8 Thai banks through 2c2p to offer 0% or low-interest instalment plans. The merchant gets paid in full upfront.</p>
+
+      <div class="bank-grid">
+        <div class="bank-card">
+          <h4>BBL</h4>
+          <p>Bangkok Bank</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>BAY</h4>
+          <p>Bank of Ayudhya / Krungsri</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>KTC</h4>
+          <p>Krungthai Card</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>SCB</h4>
+          <p>Siam Commercial Bank</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>TTB</h4>
+          <p>TMBThanachart Bank</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>UOBT</h4>
+          <p>United Overseas Bank (Thai)</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>KFC</h4>
+          <p>Krungsri First Choice</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+        <div class="bank-card">
+          <h4>T1</h4>
+          <p>Central The 1 Credit Card</p>
+          <div class="tenures"><span class="tenure">3m</span><span class="tenure">4m</span><span class="tenure">6m</span><span class="tenure">10m</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <h3>Merchant-Paid Interest (0% to Customer)</h3>
+          <p>The merchant absorbs the bank's interest cost. Customer sees equal monthly payments with no interest. Most popular for promotions and high-value items.</p>
+          <ul>
+            <li>Customer pays: THB 9,000 ÷ 6 = <strong>THB 1,500/month</strong></li>
+            <li>Merchant receives: Full amount minus fees and interest cost</li>
+            <li>Interest cost deducted from merchant receivable</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Customer-Paid Interest</h3>
+          <p>The customer pays a flat monthly interest rate set by the bank. Merchant receives the full order amount (minus standard fees). Lower cost for merchants.</p>
+          <ul>
+            <li>Monthly rate varies by bank (0.78% – 1.45%)</li>
+            <li>Effective APR calculated and displayed at checkout</li>
+            <li>Merchant receives higher receivable amount</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide">Minimum order amounts: THB 3,000 for 3/4/6-month plans, THB 5,000 for 10-month plans. Hero Plus automatically filters available options based on the order amount.</div>
+    </section>
+
+    <!-- Wallets -->
+    <section id="wallets">
+      <h2 class="section-title">Digital Wallets</h2>
+      <p class="section-note">Apple Pay and Google Pay provide frictionless checkout with biometric authentication.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Apple Pay via Nomupay</h3>
+          <p>One-tap checkout with Face ID or Touch ID. Processed exclusively through Nomupay's hosted widget.</p>
+          <ul>
+            <li><strong>DPAN tokens</strong> for one-time payments (device-specific)</li>
+            <li><strong>MPAN tokens</strong> for recurring (network token — works across devices)</li>
+            <li>Automatic token type detection at payment completion</li>
+            <li>Full recurring MIT support with MPAN network tokens</li>
+            <li>No additional SDK needed — Nomupay widget handles everything</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Google Pay via Nomupay or 2c2p</h3>
+          <p>Confirm-and-pay via Google Play Services. Available through both gateways.</p>
+          <ul>
+            <li>Single token type simplifies implementation</li>
+            <li>Full recurring support without MPAN/DPAN complexity</li>
+            <li>Biometric authentication handled by Google</li>
+            <li>Card details auto-filled from Google account</li>
+            <li>Works on Android devices and Chrome browser</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recurring -->
+    <section id="recurring">
+      <h2 class="section-title">Recurring Payments</h2>
+      <p class="section-note">Subscriptions and repeat billing powered by CIT/MIT standing instructions — fully PSD2/SCA compliant.</p>
+
+      <div class="flow">
+        <div class="step"><strong>Phase 1: Initial Payment (CIT)</strong> — Customer initiates first payment via checkout</div>
+        <div class="arrow">↓</div>
+        <div class="step">Nomupay processes with <code>standingInstruction.mode: INITIAL</code>, <code>source: CIT</code></div>
+        <div class="arrow">↓</div>
+        <div class="step">Card tokenised → <strong>Registration Token</strong> + <strong>Initial Transaction ID</strong> stored</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus auto-generates future purchase schedule based on interval (day/week/month/year)</div>
+        <div class="arrow">↓</div>
+        <div class="step"><strong>Phase 2: Recurring Charges (MIT)</strong> — Daily cron job finds due receivables</div>
+        <div class="arrow">↓</div>
+        <div class="step">Hero Plus charges stored token with <code>standingInstruction.mode: REPEATED</code>, <code>source: MIT</code></div>
+        <div class="arrow">↓</div>
+        <div class="step">No customer interaction required — payment processed automatically</div>
+        <div class="arrow">↓</div>
+        <div class="step">AES-256-GCM webhook confirms each charge → Purchase updated → Customer notified</div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card">
+          <h3>Flexible Scheduling</h3>
+          <ul>
+            <li>Daily, weekly, monthly, yearly intervals</li>
+            <li>Finite (e.g. 12 payments) or indefinite</li>
+            <li>Smart proration for first payment</li>
+            <li>Custom start dates</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Token Support</h3>
+          <ul>
+            <li>Cards: Registration token</li>
+            <li>Apple Pay: MPAN (network token)</li>
+            <li>Google Pay: Standard token</li>
+            <li>All support MIT charges</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Hybrid Processing</h3>
+          <ul>
+            <li>Synchronous API call for immediate result</li>
+            <li>Webhook reconciliation for confirmation</li>
+            <li>Automatic retry on failure</li>
+            <li>Email/push notifications per charge</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Payment Links -->
+    <section id="links">
+      <h2 class="section-title">Payment Links & QR Codes</h2>
+      <p class="section-note">Merchants create shareable payment URLs in seconds — no website or app integration needed.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Instant Deeplinks</h3>
+          <p>Every order automatically generates a deeplink URL and QR code. Share via LINE, WhatsApp, email, or print.</p>
+          <ul>
+            <li>Auto-generated on order creation</li>
+            <li>Region-aware locale (en-TH for Thailand)</li>
+            <li>Supports single payments, recurring, and IPP</li>
+            <li>QR codes as downloadable PNG images</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Store-Level Links</h3>
+          <p>Each store has its own permanent payment link and QR code. Customers can initiate payments directly.</p>
+          <ul>
+            <li>Permanent URL per store</li>
+            <li>Configurable payment methods per store</li>
+            <li>Different gateways per store (if needed)</li>
+            <li>Multi-store management for chains</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section id="security">
+      <h2 class="section-title">Security Architecture</h2>
+      <p class="section-note">Enterprise-grade security across every layer — from checkout to settlement.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Nomupay Webhooks</h3>
+          <p><strong>AES-256-GCM</strong> — military-grade authenticated encryption.</p>
+          <ul>
+            <li>256-bit encryption key</li>
+            <li>Initialisation vector per webhook</li>
+            <li>Authentication tag verifies integrity</li>
+            <li>Tamper-proof: decrypt fails if modified</li>
+            <li>Hex-encoded binary format</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2c2p Callbacks</h3>
+          <p><strong>JWT PS256</strong> — RSA-PSS signature with SHA-256.</p>
+          <ul>
+            <li>Asymmetric signature verification</li>
+            <li>2c2p's public certificate validates origin</li>
+            <li>Salt length: 32 bytes</li>
+            <li>Invoice number ties callback to purchase</li>
+            <li>Idempotency prevents duplicate processing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>PCI DSS Compliance</h3>
+          <p><strong>Zero card data</strong> on Hero Plus servers.</p>
+          <ul>
+            <li>Nomupay hosted widget handles card entry</li>
+            <li>Only tokens stored (registration IDs)</li>
+            <li>No PAN, CVV, or magnetic stripe data</li>
+            <li>Card metadata: last 4 digits + brand only</li>
+            <li>Encrypted credentials via Rails vault</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 16px;">
+        <div class="card">
+          <h3>3D Secure (SCA)</h3>
+          <ul>
+            <li>Forced for all IPP transactions</li>
+            <li>Requested for card payments</li>
+            <li>Bank-side OTP or biometric auth</li>
+            <li>Redirect flow with secure callbacks</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Audit Trail</h3>
+          <ul>
+            <li>PaperTrail on 58 models</li>
+            <li>Every status change tracked</li>
+            <li>User attribution for admin actions</li>
+            <li>Webhook payloads stored for reconciliation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Async Processing</h3>
+          <ul>
+            <li>Webhooks stored immediately, processed async</li>
+            <li>Always return 200 (prevents retry storms)</li>
+            <li>Sidekiq background workers for reliability</li>
+            <li>30-day Nomupay retry window supported</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules -->
+    <section id="modules">
+      <h2 class="section-title">System Modules</h2>
+      <p class="section-note">Each module owns a distinct part of the payment lifecycle.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Checkout Module</h3>
+          <p>Role: present payment options and capture customer intent.</p>
+          <ul>
+            <li>Region detection and locale selection</li>
+            <li>Payment method filtering per store</li>
+            <li>IPP bank option queries</li>
+            <li>Payment link and QR generation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Gateway Module</h3>
+          <p>Role: route payments to the optimal gateway.</p>
+          <ul>
+            <li>Priority: Nomupay → 2c2p → Stripe</li>
+            <li>IPP always routes to 2c2p</li>
+            <li>Apple Pay exclusive to Nomupay</li>
+            <li>Per-store gateway configuration</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Security Module</h3>
+          <p>Role: verify every callback and webhook.</p>
+          <ul>
+            <li>AES-256-GCM decryption (Nomupay)</li>
+            <li>JWT PS256 verification (2c2p)</li>
+            <li>3D Secure orchestration</li>
+            <li>Rate limiting and IP protection</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Processing Module</h3>
+          <p>Role: execute payments and store results.</p>
+          <ul>
+            <li>Hosted widget setup (Nomupay)</li>
+            <li>Payment token generation (2c2p)</li>
+            <li>Card tokenisation for recurring</li>
+            <li>Standing instruction compliance</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Settlement Module</h3>
+          <p>Role: calculate fees and pay merchants.</p>
+          <ul>
+            <li>Merchant receivable calculation</li>
+            <li>IPP interest cost handling</li>
+            <li>Payout grouping and scheduling</li>
+            <li>Balance transfer and fee extraction</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Recurring Module</h3>
+          <p>Role: automate subscription billing.</p>
+          <ul>
+            <li>CIT → MIT standing instructions</li>
+            <li>Daily cron for due receivables</li>
+            <li>MPAN/registration token charges</li>
+            <li>Hybrid sync + webhook confirmation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edge Cases -->
+    <section id="edges">
+      <h2 class="section-title">Edge Cases & Resilience</h2>
+      <p class="section-note">How the system handles real-world failures gracefully.</p>
+      <div class="callouts">
+        <div class="callout">
+          <p><strong>3D Secure timeout</strong>: If the customer abandons the bank's authentication page, the payment remains in <code>not_started</code> status. No charge occurs. The payment link remains valid for retry.</p>
+        </div>
+        <div class="callout">
+          <p><strong>Webhook delayed</strong>: Hero Plus processes the synchronous response first (immediate feedback), then reconciles with the async webhook when it arrives. The system is eventually consistent.</p>
+        </div>
+        <div class="callout">
+          <p><strong>Duplicate webhook</strong>: Triple-layer idempotency check — transaction ID lookup, repayment record match, and initial TX fallback — ensures no double-charging even if a webhook arrives twice.</p>
+        </div>
+        <div class="callout">
+          <p><strong>IPP minimum not met</strong>: If order amount is below THB 3,000, instalment options are automatically hidden from checkout. Only card and wallet methods are shown.</p>
+        </div>
+        <div class="callout">
+          <p><strong>Gateway unavailable</strong>: Automatic fallback — if Nomupay is unreachable, 2c2p or Stripe handles the card payment. No single point of failure.</p>
+        </div>
+        <div class="callout">
+          <p><strong>Payout returned by bank</strong>: Hero Plus reverses the margin transfer, alerts the finance team, and stores the return reason. The payout can be re-attempted after correcting bank details.</p>
+        </div>
+        <div class="callout">
+          <p><strong>Recurring charge fails</strong>: Failed MIT charges trigger customer notifications. The system retries with configurable backoff. Merchants see failed charges in the admin dashboard.</p>
+        </div>
+        <div class="callout">
+          <p><strong>International card used</strong>: A 1% international card surcharge is automatically applied to the merchant fee when the card's issuing country is not Thailand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Term Map -->
+    <section>
+      <h2 class="section-title">Interactive Term Map</h2>
+      <p class="section-note">Click any node to explore connections. Drag to rearrange. Use fullscreen for the best experience.</p>
+
+      <div class="graph-fullscreen-wrapper" id="term-map">
+        <div class="graph-wrap" style="margin-top: 16px;">
+          <div class="graph-title" style="margin-bottom: 0;">Thai Online Payments — Term Relationships</div>
+          <div class="graph-controls">
+            <button id="graph-reset">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset
+            </button>
+            <button id="graph-fullscreen-toggle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="fullscreen-icon-expand"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="fullscreen-icon-collapse" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+              <span id="fullscreen-text">Fullscreen</span>
+            </button>
+            <div class="graph-legend">
+              <span class="graph-legend-item"><span class="graph-legend-dot" style="background: #00f5ff;"></span>Checkout</span>
+              <span class="graph-legend-item"><span class="graph-legend-dot" style="background: #ff8a00;"></span>Gateway</span>
+              <span class="graph-legend-item"><span class="graph-legend-dot" style="background: #8cff00;"></span>Security</span>
+              <span class="graph-legend-item"><span class="graph-legend-dot" style="background: #ff5577;"></span>IPP</span>
+              <span class="graph-legend-item"><span class="graph-legend-dot" style="background: #aa77ff;"></span>Settlement</span>
+              <span class="graph-legend-item"><span class="graph-legend-dot" style="background: #ffdd44;"></span>Recurring</span>
+            </div>
+          </div>
+          <div class="graph-main-area">
+            <div id="d3-graph-container"></div>
+            <div class="graph-sidebar" id="graph-sidebar">
+              <div class="graph-sidebar-header" id="sidebar-header" style="display: none;">
+                <h3><span id="sidebar-term-name"></span><span class="category-badge" id="sidebar-category"></span></h3>
+              </div>
+              <div class="graph-sidebar-content" id="sidebar-content">
+                <div class="graph-sidebar-empty" id="sidebar-empty">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <p>Click on any term in the graph to see detailed information and connections.</p>
+                </div>
+                <div id="sidebar-details" style="display: none;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="graph-hint">Scroll to zoom · Drag to pan · Click node for details · Drag nodes to rearrange</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glossary -->
+    <section id="glossary">
+      <h2 class="section-title">Glossary</h2>
+      <p class="section-note">Key terms for Thai online payments. Click any card to expand.</p>
+      <div class="glossary">
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>Checkout ID</h4>
+          <p>Unique session identifier from Nomupay for a payment attempt.</p>
+          <div class="term-details">Created by <code>setup_single_payment_intent</code>. Stored in <code>NomupayCheckout</code> table with 24-hour TTL. Used to retrieve payment status after customer completes the hosted widget.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>CIT (Customer Initiated)</h4>
+          <p>The first payment in a recurring series — initiated by the customer.</p>
+          <div class="term-details">Uses <code>standingInstruction.mode: INITIAL</code> and <code>source: CIT</code>. Creates the registration token for future MIT charges. Requires customer authentication (3DS).</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>MIT (Merchant Initiated)</h4>
+          <p>Subsequent recurring charges using a stored token — no customer interaction.</p>
+          <div class="term-details">Uses <code>standingInstruction.mode: REPEATED</code> and <code>source: MIT</code>. Requires <code>initialTransactionId</code> from the original CIT payment. Processed by daily cron job.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>IPP (Instalment Payment Plan)</h4>
+          <p>Bank-issued instalment credit via 2c2p — 3, 4, 6, or 10 month tenures.</p>
+          <div class="term-details">Merchant receives full amount upfront. Customer repays bank monthly. Interest can be merchant-paid (0% to customer) or customer-paid (flat monthly rate). Minimum: THB 3,000 (3/4/6m) or THB 5,000 (10m).</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>3D Secure (3DS)</h4>
+          <p>Bank-side cardholder authentication — OTP, biometrics, or app confirmation.</p>
+          <div class="term-details">Forced for all IPP payments (<code>request3DS: F</code>). Requested for standard card payments (<code>request3DS: Y</code>). Customer is redirected to bank's 3DS page, then back to Hero Plus.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>AES-256-GCM</h4>
+          <p>Authenticated encryption standard used by Nomupay for webhook payloads.</p>
+          <div class="term-details">Combines encryption and authentication in a single operation. Uses 256-bit key + initialisation vector + authentication tag. Tamper detection is built in — decryption fails if any byte is modified.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>JWT / PS256</h4>
+          <p>JSON Web Token signed with RSA-PSS — used by 2c2p for callback verification.</p>
+          <div class="term-details">2c2p signs callback payloads with PS256 (RSA-PSS + SHA-256, salt length 32). Hero Plus verifies using 2c2p's public certificate. Invoice number in the payload ties the callback to the original purchase.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>Registration Token</h4>
+          <p>Nomupay's card-on-file token — enables recurring charges without re-entering card details.</p>
+          <div class="term-details">Created during CIT when <code>createRegistration: true</code>. Stored in <code>PaymentMethod.nomupay_registration_id</code>. Used with <code>/v1/registrations/{id}/payments</code> endpoint for MIT charges.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>MPAN / DPAN</h4>
+          <p>Apple Pay token types — MPAN for recurring, DPAN for one-time only.</p>
+          <div class="term-details">MPAN (Merchant PAN / Network Token) works across devices — ideal for subscriptions. DPAN (Device PAN) is tied to a specific device. Hero Plus auto-detects via <code>card.merchantToken</code> presence in the response.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>Payment Link</h4>
+          <p>Shareable URL generated per order — includes deeplink and QR code.</p>
+          <div class="term-details">Format: <code>https://heroplusgroup.com/en-TH/process_order/{uuid}/share</code>. Auto-generated on order creation. Supports single, recurring, and IPP payments. QR code available as PNG download.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>Merchant Receivable</h4>
+          <p>The net amount the merchant receives after all fees and deductions.</p>
+          <div class="term-details">Formula: <code>order_amount - fixed_fee - (order_amount × rate) - tax - ipp_interest_cost</code>. Card-specific rates: Visa/MC 2.8%, Amex 3.8%. IPP interest deducted only for merchant-paid model.</div>
+        </div>
+        <div class="term" onclick="this.classList.toggle('expanded')">
+          <h4>Payout</h4>
+          <p>Settlement transfer from Hero Plus to the merchant's bank account.</p>
+          <div class="term-details">Grouped by merchant, type, due date, and currency. Status flow: pending → in_review → in_transit → paid. Payout fee: THB 20. Due date: purchase date + merchant's payout terms (configurable).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Hero Plus — Thailand Online Payments Integration Guide</p>
+      <p>Gateways: Nomupay (Primary) · 2c2p (IPP Specialist) · Currency: THB · Region: Thailand</p>
+    </div>
+  </div>
+
+  <!-- Mermaid.js for flow diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#101624',
+        primaryTextColor: '#e8f1ff',
+        primaryBorderColor: '#00f5ff',
+        lineColor: '#8cff00',
+        secondaryColor: '#1a1a2e',
+        tertiaryColor: '#0f0f17',
+        fontSize: '13px',
+        fontFamily: '"Space Mono", monospace'
+      },
+      flowchart: { curve: 'basis', padding: 12 }
+    });
+  </script>
+
+  <!-- D3.js for interactive term map -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+  (function() {
+    const categoryColors = {
+      'Checkout': '#00f5ff',
+      'Gateway': '#ff8a00',
+      'Security': '#8cff00',
+      'IPP': '#ff5577',
+      'Settlement': '#aa77ff',
+      'Recurring': '#ffdd44'
+    };
+
+    const termDescriptions = {
+      'Checkout ID': { full: 'Nomupay Payment Session Identifier', description: 'Unique session token created when Hero Plus calls setup_single_payment_intent. Stored with 24-hour TTL. The hosted widget uses this to bind the payment form to the session.', usage: 'Created per payment attempt; used to retrieve status after completion.', example: 'checkout_id: "8a829418..."' },
+      'Payment Link': { full: 'Shareable Payment URL', description: 'Auto-generated deeplink + QR code for every order. Merchants share via LINE, WhatsApp, email, or print.', usage: 'Created on Order creation. Supports single, recurring, and IPP payments.', example: 'heroplusgroup.com/en-TH/process_order/{uuid}/share' },
+      'QR Code': { full: 'Quick Response Code', description: 'PNG image encoding the payment link URL. Scannable by any mobile device camera.', usage: 'Auto-generated alongside every payment link. Downloadable from merchant dashboard.' },
+      'Order': { full: 'Payment Order Record', description: 'Parent record for one or more purchases. Contains amount, currency, recurring config, and instalment plan references.', usage: 'Created via API or merchant dashboard. Generates deeplink and QR code automatically.' },
+      'Store': { full: 'Merchant Store Configuration', description: 'Store-level settings including enabled gateways, payment methods, and regional configuration.', usage: 'Each merchant can have multiple stores with different gateway configurations.' },
+      'Nomupay': { full: 'Primary Payment Gateway', description: 'Hosted checkout gateway supporting cards, Apple Pay, Google Pay, and recurring payments across all Hero Plus regions.', usage: 'Primary gateway for Thailand card and wallet payments. Exclusive gateway for Apple Pay.', example: 'entityId: configured per region and payment method' },
+      '2c2p': { full: 'Thailand IPP Specialist Gateway', description: 'Direct partnerships with 8 Thai banks for instalment plans. Also handles card and Google Pay payments in Thailand.', usage: 'Always available for Thailand. Mandatory for IPP payments. JWT-signed callbacks.', example: 'Payment Token API → Do Payment → JWT Callback' },
+      'Gateway Routing': { full: 'Intelligent Gateway Selection', description: 'Hero Plus automatically routes payments to the optimal gateway based on payment method, region, and store configuration.', usage: 'Thailand priority: Nomupay → 2c2p → Stripe. IPP always routes to 2c2p. Apple Pay always to Nomupay.' },
+      'Entity ID': { full: 'Gateway Merchant Identifier', description: 'Region and payment-method-specific credential for Nomupay API calls.', usage: 'Separate entity IDs for card, Apple Pay, and Google Pay per region.' },
+      '3D Secure': { full: '3D Secure Authentication (SCA)', description: 'Bank-side cardholder verification via OTP, biometrics, or in-app confirmation. Required for Strong Customer Authentication compliance.', usage: 'Forced for all IPP payments. Requested for standard cards. Customer redirected to bank page.', example: 'request3DS: "F" (force) or "Y" (request)' },
+      'AES-256-GCM': { full: 'Advanced Encryption Standard - Galois/Counter Mode', description: 'Authenticated encryption algorithm used by Nomupay for webhook payloads. Provides both confidentiality and integrity verification.', usage: 'Webhook body encrypted with 256-bit key. IV and auth tag sent in HTTP headers. Decryption fails if tampered.', example: 'X-Initialization-Vector + X-Authentication-Tag headers' },
+      'JWT Callback': { full: 'JSON Web Token Callback', description: '2c2p sends PS256-signed JWT payloads after payment completion. Hero Plus verifies the RSA-PSS signature using 2c2ps public certificate.', usage: 'Received after IPP and Google Pay payments. Invoice number ties callback to purchase.' },
+      'PS256': { full: 'RSA-PSS with SHA-256', description: 'Asymmetric signature algorithm used by 2c2p for callback authentication. More secure than standard RS256.', usage: '2c2p signs with private key; Hero Plus verifies with public certificate. Salt length: 32 bytes.' },
+      'Webhook': { full: 'Asynchronous Payment Notification', description: 'Server-to-server notification from gateway to Hero Plus confirming payment status. Processed asynchronously via Sidekiq.', usage: 'Nomupay: AES-256-GCM encrypted. 2c2p: JWT signed. Always returns 200 immediately.' },
+      'IPP': { full: 'Instalment Payment Plan', description: 'Bank-issued instalment credit through 2c2p. 8 Thai bank partners offer 3/4/6/10 month tenures.', usage: 'Minimum THB 3,000 (3-6m) or THB 5,000 (10m). Merchant or customer pays interest.', example: 'channel: IPP, interest_type: M (merchant) or C (customer)' },
+      'Bank Partners': { full: '8 Thai IPP Banks', description: 'BBL, BAY, KTC, SCB, TTB, UOBT, KFC, and Central The 1. Each offers 3/4/6/10 month plans with varying interest rates.', usage: 'Rates from 0.78% to 1.45%/month depending on bank and tenure.' },
+      'Interest Type': { full: 'IPP Interest Payment Model', description: 'Determines who pays the bank interest — merchant (0% to customer) or customer (monthly rate applied).', usage: 'Merchant-paid: cost deducted from receivable. Customer-paid: rate shown at checkout.' },
+      'Purchase': { full: 'Payment Transaction Record', description: 'Core transaction record linking order, user, payment method, and gateway response. Contains status, amounts, and fee calculations.', usage: 'Created on successful payment. Tracks: order_amount, merchant_receivable, fees, gateway refs.' },
+      'Receivable': { full: 'Merchant Payment Due Record', description: 'Individual payment due to the merchant. For single payments, one receivable. For instalments, one per period.', usage: 'Status: pending → settled → canceled. First receivable settled on initial CIT payment.' },
+      'Payout': { full: 'Merchant Settlement Transfer', description: 'Grouped payment from Hero Plus to merchant bank account. Multiple purchases consolidated into single payout.', usage: 'Grouped by merchant, type, due_date, currency. Fee: THB 20. Status: pending → paid.' },
+      'Merchant Fee': { full: 'Transaction Fee Structure', description: 'Fixed fee + percentage rate + tax deducted from each transaction. Card-brand-specific rates apply.', usage: 'Visa/MC: 2.8%, Amex: 3.8%. Fixed fee configurable. International surcharge: +1%.' },
+      'CIT': { full: 'Customer Initiated Transaction', description: 'First payment in a recurring series. Customer actively participates — enters card, completes 3DS.', usage: 'Creates registration token and initial transaction ID for future MIT charges.', example: 'standingInstruction.mode: INITIAL, source: CIT' },
+      'MIT': { full: 'Merchant Initiated Transaction', description: 'Automated recurring charge using stored token. No customer interaction required.', usage: 'Daily cron job processes due receivables. Requires initialTransactionId from CIT.', example: 'standingInstruction.mode: REPEATED, source: MIT' },
+      'Registration Token': { full: 'Card-on-File Token', description: 'Nomupay token enabling recurring charges. Created during CIT with createRegistration: true.', usage: 'Stored in PaymentMethod. Used with /v1/registrations/{id}/payments for MIT.' },
+      'MPAN': { full: 'Merchant PAN / Network Token', description: 'Apple Pay network token for recurring billing. Works across devices — not tied to specific hardware.', usage: 'Detected via card.merchantToken in response. Enables MIT without device present.' },
+      'DPAN': { full: 'Device PAN', description: 'Apple Pay device-specific token for one-time payments only. Cannot be used for recurring MIT.', usage: 'Default Apple Pay token type. Rejected for MIT charges to prevent billing errors.' },
+      'Apple Pay': { full: 'Apple Pay Digital Wallet', description: 'One-tap checkout via Nomupay widget. Face ID / Touch ID authentication. MPAN tokens for recurring.', usage: 'Nomupay-exclusive in Hero Plus. Supports both one-time (DPAN) and recurring (MPAN).' },
+      'Google Pay': { full: 'Google Pay Digital Wallet', description: 'Confirm-and-pay via Google Play Services. Available through both Nomupay and 2c2p.', usage: 'Single token type. Full recurring support. Works on Android + Chrome.' },
+      'Sidekiq': { full: 'Background Job Processor', description: 'Redis-backed async job framework. Processes webhooks, recurring charges, fee extraction, and notifications.', usage: 'Webhook payloads processed via after_create_commit callbacks. Retry with exponential backoff.' },
+      'PaperTrail': { full: 'Audit Trail Framework', description: 'Tracks all changes to 58 models including Purchase, Payout, PaymentMethod, and Merchant.', usage: 'Every status transition and amount change logged with timestamp and user attribution.' }
+    };
+
+    const graphData = {
+      nodes: [
+        { id: 'Checkout ID', category: 'Checkout', importance: 3 },
+        { id: 'Payment Link', category: 'Checkout', importance: 3 },
+        { id: 'QR Code', category: 'Checkout', importance: 2 },
+        { id: 'Order', category: 'Checkout', importance: 3 },
+        { id: 'Store', category: 'Checkout', importance: 2 },
+        { id: 'Nomupay', category: 'Gateway', importance: 4 },
+        { id: '2c2p', category: 'Gateway', importance: 4 },
+        { id: 'Gateway Routing', category: 'Gateway', importance: 3 },
+        { id: 'Entity ID', category: 'Gateway', importance: 2 },
+        { id: '3D Secure', category: 'Security', importance: 4 },
+        { id: 'AES-256-GCM', category: 'Security', importance: 3 },
+        { id: 'JWT Callback', category: 'Security', importance: 3 },
+        { id: 'PS256', category: 'Security', importance: 2 },
+        { id: 'Webhook', category: 'Security', importance: 3 },
+        { id: 'IPP', category: 'IPP', importance: 4 },
+        { id: 'Bank Partners', category: 'IPP', importance: 3 },
+        { id: 'Interest Type', category: 'IPP', importance: 2 },
+        { id: 'Purchase', category: 'Settlement', importance: 4 },
+        { id: 'Receivable', category: 'Settlement', importance: 3 },
+        { id: 'Payout', category: 'Settlement', importance: 3 },
+        { id: 'Merchant Fee', category: 'Settlement', importance: 2 },
+        { id: 'CIT', category: 'Recurring', importance: 3 },
+        { id: 'MIT', category: 'Recurring', importance: 3 },
+        { id: 'Registration Token', category: 'Recurring', importance: 3 },
+        { id: 'MPAN', category: 'Recurring', importance: 2 },
+        { id: 'DPAN', category: 'Recurring', importance: 2 },
+        { id: 'Apple Pay', category: 'Gateway', importance: 3 },
+        { id: 'Google Pay', category: 'Gateway', importance: 3 },
+        { id: 'Sidekiq', category: 'Settlement', importance: 2 },
+        { id: 'PaperTrail', category: 'Security', importance: 2 }
+      ],
+      links: [
+        { source: 'Payment Link', target: 'Order', strength: 3 },
+        { source: 'Payment Link', target: 'QR Code', strength: 2 },
+        { source: 'Order', target: 'Store', strength: 2 },
+        { source: 'Order', target: 'Purchase', strength: 3 },
+        { source: 'Store', target: 'Gateway Routing', strength: 3 },
+        { source: 'Gateway Routing', target: 'Nomupay', strength: 3 },
+        { source: 'Gateway Routing', target: '2c2p', strength: 3 },
+        { source: 'Nomupay', target: 'Checkout ID', strength: 3 },
+        { source: 'Nomupay', target: 'AES-256-GCM', strength: 3 },
+        { source: 'Nomupay', target: 'Webhook', strength: 3 },
+        { source: 'Nomupay', target: 'Apple Pay', strength: 2 },
+        { source: 'Nomupay', target: 'Google Pay', strength: 2 },
+        { source: 'Nomupay', target: 'Entity ID', strength: 2 },
+        { source: 'Nomupay', target: 'Registration Token', strength: 3 },
+        { source: '2c2p', target: 'IPP', strength: 3 },
+        { source: '2c2p', target: 'JWT Callback', strength: 3 },
+        { source: '2c2p', target: 'Google Pay', strength: 2 },
+        { source: '2c2p', target: '3D Secure', strength: 2 },
+        { source: 'IPP', target: 'Bank Partners', strength: 3 },
+        { source: 'IPP', target: 'Interest Type', strength: 2 },
+        { source: 'IPP', target: '3D Secure', strength: 3 },
+        { source: 'JWT Callback', target: 'PS256', strength: 2 },
+        { source: 'AES-256-GCM', target: 'Webhook', strength: 2 },
+        { source: 'Webhook', target: 'Sidekiq', strength: 2 },
+        { source: 'Webhook', target: 'Purchase', strength: 3 },
+        { source: '3D Secure', target: 'Nomupay', strength: 2 },
+        { source: 'Purchase', target: 'Receivable', strength: 3 },
+        { source: 'Purchase', target: 'Merchant Fee', strength: 2 },
+        { source: 'Purchase', target: 'PaperTrail', strength: 2 },
+        { source: 'Receivable', target: 'Payout', strength: 3 },
+        { source: 'CIT', target: 'Registration Token', strength: 3 },
+        { source: 'CIT', target: 'MIT', strength: 3 },
+        { source: 'MIT', target: 'Registration Token', strength: 3 },
+        { source: 'MIT', target: 'Sidekiq', strength: 2 },
+        { source: 'Apple Pay', target: 'MPAN', strength: 3 },
+        { source: 'Apple Pay', target: 'DPAN', strength: 2 },
+        { source: 'MPAN', target: 'MIT', strength: 2 },
+        { source: 'Registration Token', target: 'MIT', strength: 3 },
+        { source: 'Payout', target: 'PaperTrail', strength: 2 }
+      ]
+    };
+
+    let selectedNodeId = null;
+    let currentSimulation = null;
+    let currentSvg = null;
+    let currentZoom = null;
+
+    function getCSSVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function getConnectedNodes(nodeId) {
+      const connected = new Set();
+      graphData.links.forEach(l => {
+        const src = typeof l.source === 'object' ? l.source.id : l.source;
+        const tgt = typeof l.target === 'object' ? l.target.id : l.target;
+        if (src === nodeId) connected.add(tgt);
+        if (tgt === nodeId) connected.add(src);
+      });
+      return connected;
+    }
+
+    function updateSidebar(nodeId) {
+      const header = document.getElementById('sidebar-header');
+      const empty = document.getElementById('sidebar-empty');
+      const details = document.getElementById('sidebar-details');
+      const termName = document.getElementById('sidebar-term-name');
+      const categoryBadge = document.getElementById('sidebar-category');
+      if (!nodeId) { header.style.display = 'none'; empty.style.display = 'block'; details.style.display = 'none'; return; }
+      const node = graphData.nodes.find(n => n.id === nodeId);
+      const desc = termDescriptions[nodeId] || {};
+      const connected = getConnectedNodes(nodeId);
+      header.style.display = 'block'; empty.style.display = 'none'; details.style.display = 'block';
+      termName.textContent = nodeId;
+      categoryBadge.textContent = node?.category || 'Unknown';
+      categoryBadge.style.background = categoryColors[node?.category] || '#666';
+      categoryBadge.style.color = '#000';
+      details.innerHTML = `
+        <div class="sidebar-section"><h4>Full Name</h4><p>${desc.full || nodeId}</p></div>
+        <div class="sidebar-section"><h4>Description</h4><p>${desc.description || 'No description available.'}</p></div>
+        ${desc.usage ? `<div class="sidebar-section"><h4>Usage</h4><p>${desc.usage}</p></div>` : ''}
+        ${desc.example ? `<div class="sidebar-section"><h4>Example</h4><p class="example-code">${desc.example}</p></div>` : ''}
+        <div class="sidebar-section"><h4>Connected Terms (${connected.size})</h4>
+          <div class="sidebar-connections">
+            ${Array.from(connected).map(term => {
+              const tn = graphData.nodes.find(n => n.id === term);
+              const color = categoryColors[tn?.category] || '#666';
+              return `<button class="sidebar-connection" data-term="${term}" style="border-left: 3px solid ${color};">${term}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+      details.querySelectorAll('.sidebar-connection').forEach(btn => {
+        btn.addEventListener('click', () => selectNode(btn.getAttribute('data-term')));
+      });
+    }
+
+    function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      updateSidebar(nodeId);
+      if (window.updateGraphHighlights) window.updateGraphHighlights(nodeId);
+    }
+
+    function initD3Graph() {
+      const container = document.getElementById('d3-graph-container');
+      if (!container) return;
+      const width = container.clientWidth || 800;
+      const height = container.clientHeight || 520;
+      container.innerHTML = '';
+
+      const svg = d3.select(container).append('svg').attr('width', '100%').attr('height', '100%').attr('viewBox', [0, 0, width, height]);
+      currentSvg = svg;
+      const g = svg.append('g');
+      const zoom = d3.zoom().scaleExtent([0.3, 3]).on('zoom', (event) => g.attr('transform', event.transform));
+      svg.call(zoom);
+      currentZoom = zoom;
+
+      const simulation = d3.forceSimulation(graphData.nodes)
+        .force('link', d3.forceLink(graphData.links).id(d => d.id).distance(d => 130 - d.strength * 12).strength(d => d.strength * 0.2))
+        .force('charge', d3.forceManyBody().strength(d => -280 - d.importance * 50))
+        .force('center', d3.forceCenter(width / 2, height / 2))
+        .force('collision', d3.forceCollide().radius(d => 45 + d.importance * 8));
+      currentSimulation = simulation;
+
+      const linkColor = getCSSVar('--border-light') || '#3a4a6a';
+      const nodeBg = getCSSVar('--graph-node-bg') || '#101624';
+      const textColor = getCSSVar('--ink') || '#e8f1ff';
+
+      const link = g.append('g').selectAll('line').data(graphData.links).join('line')
+        .attr('stroke', linkColor).attr('stroke-width', d => d.strength).attr('stroke-opacity', 0.6);
+
+      const node = g.append('g').selectAll('g').data(graphData.nodes).join('g')
+        .attr('cursor', 'pointer')
+        .call(d3.drag().on('start', (e, d) => { if (!e.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+          .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+          .on('end', (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }));
+
+      node.append('rect').attr('rx', 6).attr('ry', 6).attr('fill', nodeBg)
+        .attr('stroke', d => categoryColors[d.category]).attr('stroke-width', 2)
+        .attr('width', d => Math.max(70, d.id.length * 7.5 + 16)).attr('height', 28)
+        .attr('x', d => -Math.max(70, d.id.length * 7.5 + 16) / 2).attr('y', -14);
+
+      node.append('text').text(d => d.id).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+        .attr('fill', textColor).attr('font-family', 'Space Mono, monospace')
+        .attr('font-size', d => d.importance >= 3 ? '11px' : '10px')
+        .attr('font-weight', d => d.importance >= 3 ? 'bold' : 'normal');
+
+      node.on('click', (event, d) => { event.stopPropagation(); selectNode(selectedNodeId === d.id ? null : d.id); });
+      svg.on('click', () => selectNode(null));
+
+      window.updateGraphHighlights = function(nodeId) {
+        const nbg = getCSSVar('--graph-node-bg') || '#101624';
+        const lc = getCSSVar('--border-light') || '#3a4a6a';
+        const tc = getCSSVar('--ink') || '#e8f1ff';
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const selFill = isLight ? '#d5e8f0' : '#1f3d4d';
+        const conFill = isLight ? '#f5e6d3' : '#1e1a2a';
+        node.select('text').attr('fill', tc);
+        if (!nodeId) {
+          node.select('rect').attr('stroke', d => categoryColors[d.category]).attr('stroke-width', 2).attr('fill', nbg);
+          link.attr('stroke', lc).attr('stroke-opacity', 0.6);
+          return;
+        }
+        const conn = getConnectedNodes(nodeId);
+        node.select('rect')
+          .attr('stroke', d => d.id === nodeId ? (isLight ? '#073642' : '#fff') : conn.has(d.id) ? categoryColors[d.category] : (isLight ? '#d3cbb7' : '#1a2a3a'))
+          .attr('stroke-width', d => d.id === nodeId ? 3 : conn.has(d.id) ? 2 : 1)
+          .attr('fill', d => d.id === nodeId ? selFill : conn.has(d.id) ? conFill : (isLight ? '#fdf6e3' : '#0a0a0f'));
+        node.select('text').attr('fill', d => d.id === nodeId || conn.has(d.id) ? tc : (isLight ? '#93a1a1' : '#4a5a6a'));
+        link.attr('stroke', d => {
+          const s = typeof d.source === 'object' ? d.source.id : d.source;
+          const t = typeof d.target === 'object' ? d.target.id : d.target;
+          return (s === nodeId || t === nodeId) ? categoryColors[graphData.nodes.find(n => n.id === (s === nodeId ? t : s))?.category] || '#fff' : (isLight ? '#d3cbb7' : '#1a2a3a');
+        }).attr('stroke-opacity', d => {
+          const s = typeof d.source === 'object' ? d.source.id : d.source;
+          const t = typeof d.target === 'object' ? d.target.id : d.target;
+          return (s === nodeId || t === nodeId) ? 1 : 0.15;
+        });
+      };
+
+      simulation.on('tick', () => {
+        link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+        node.attr('transform', d => `translate(${d.x},${d.y})`);
+      });
+    }
+
+    // Controls
+    document.getElementById('graph-reset')?.addEventListener('click', () => {
+      selectedNodeId = null;
+      updateSidebar(null);
+      if (currentSimulation) { currentSimulation.alpha(1).restart(); }
+      if (currentSvg && currentZoom) { currentSvg.transition().duration(500).call(currentZoom.transform, d3.zoomIdentity); }
+      if (window.updateGraphHighlights) window.updateGraphHighlights(null);
+    });
+
+    document.getElementById('graph-fullscreen-toggle')?.addEventListener('click', () => {
+      const wrapper = document.querySelector('.graph-fullscreen-wrapper');
+      wrapper.classList.toggle('is-fullscreen');
+      const isFS = wrapper.classList.contains('is-fullscreen');
+      document.getElementById('fullscreen-icon-expand').style.display = isFS ? 'none' : 'block';
+      document.getElementById('fullscreen-icon-collapse').style.display = isFS ? 'block' : 'none';
+      document.getElementById('fullscreen-text').textContent = isFS ? 'Exit' : 'Fullscreen';
+      setTimeout(() => { if (currentSimulation) currentSimulation.alpha(0.3).restart(); }, 100);
+    });
+
+    // Theme toggle
+    const toggle = document.getElementById('theme-toggle');
+    const label = document.getElementById('theme-label');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') { document.documentElement.setAttribute('data-theme', 'light'); label.textContent = 'Dark'; }
+    toggle.addEventListener('click', () => {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      if (isLight) { document.documentElement.removeAttribute('data-theme'); label.textContent = 'Light'; localStorage.setItem('theme', 'dark'); }
+      else { document.documentElement.setAttribute('data-theme', 'light'); label.textContent = 'Dark'; localStorage.setItem('theme', 'light'); }
+      if (window.updateGraphHighlights) window.updateGraphHighlights(selectedNodeId);
+    });
+
+    document.addEventListener('DOMContentLoaded', initD3Graph);
+  })();
+  </script>
+</body>
+</html>
